@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Code Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+
+    .iframe-container {
+      width: 85%;
+      height: 170vh;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: fadeIn 1.5s ease-in-out;
+      transition: all 0.4s ease;
+    }
+
+    .course-viewer {
+      display: flex;
+      justify-content: center;
+      padding: clamp(3rem, 7vw, 4rem) 0 clamp(4rem, 8vw, 5rem);
+      background: radial-gradient(circle at top left, rgba(250, 139, 4, 0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(147, 17, 59, 0.12), transparent 50%);
+    }
+
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: transparent;
+      border-radius: 20px;
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .iframe-container {
+        width: 95%;
+        height: 70vh;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+      <!-- Navbar -->
+      <nav>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrkwwik0U3yGTFZcH_qVvgqWkCkqzXZd_bzw&s" alt="Dept Logo" />
+        <h2>Information Technology</h2>
+        <div class="menu-toggle" id="menu-toggle">
+          <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+          <li><a href="course.html">Curriculum</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact us.html">Contact</a></li>
+          <li><a href="login.html" class="login-signup-btn" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Login</a></li>
+          <li><a href="login.html" class="login-signup-btn signup-btn-secondary" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Sign Up</a></li>
+        </ul>
+      </nav>
+
+  <section class="page-hero kinetic-hero">
+    <div class="hero-gallery-background" id="hero-gallery-background">
+      <div class="hero-gallery-track" id="hero-gallery-track">
+        <!-- Images will be dynamically loaded here -->
+      </div>
+    </div>
+    <div class="kinetic-hero__content">
+      <span class="kinetic-hero__eyebrow">Curriculum Insight</span>
+      <h1>Courses & Curriculum</h1>
+      <p class="kinetic-hero__subtitle">Access the official course codes and plan your academic journey with clarity.</p>
+      <a class="kinetic-hero__cta" href="#course-outline">View Course Codes</a>
+    </div>
+  </section>
+
+  <section id="course-outline" class="course-viewer">
+    <div class="iframe-container">
+      <iframe src="course code.pdf" title="Course Code PDF"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fa-solid fa-phone"></i> +92 304 3616914</p><br>
+        <p><i class="fa-solid fa-envelope"></i> info@gcuh.edu.pk</p>
+      </div>
+  
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Faculty</a></li>
+          <li><a href="#">Students</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-section">
+        <h3>About Department</h3>
+        <p>The Department of Information Technology at GC University Hyderabad <br>
+            empowers students to innovate, code, and create the future of tech.
+        </p>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      <p>© 2025 Department of I.T | All rights are reserved </p>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot -->
+  <div id="chatbot-container" class="chatbot-container">
+    <button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4C10.48 4 6 8.48 6 14C6 18.34 8.78 22.04 12.54 23.28L11 28L16.18 26.16C16.12 26.11 16.06 26.05 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6V4Z" fill="#4285F4"/>
+        <circle cx="12" cy="14" r="1.5" fill="white"/>
+        <circle cx="16" cy="14" r="1.5" fill="white"/>
+        <circle cx="20" cy="14" r="1.5" fill="white"/>
+        <path d="M9 18C9 18 10 19 12 19C13 19 14 18.5 15 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="chatbot-window" class="chatbot-window">
+      <div class="chatbot-header">
+        <h3>AI Assistant</h3>
+        <button onclick="toggleChatbot()" class="chatbot-close">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask me anything..." onkeypress="handleChatbotKeyPress(event)">
+        <button onclick="sendChatbotMessage()" class="chatbot-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (toggle && navLinks) {
+    toggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  }
+</script>
+<script src="admin-data.js"></script>
+<script src="hero-gallery.js"></script>
+<script src="content-loader.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

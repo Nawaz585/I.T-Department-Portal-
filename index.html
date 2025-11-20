@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department of Information Technology | GCUH</title>
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    .it-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 20px;
+      display: grid;
+      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .it-section button {
+  align-self: center;
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 12px 26px rgba(147, 17, 59, 0.22);
+}
+  
+    .it-container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      border: 2px solid #fa8b04;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      opacity: 0;
+    }
+
+    .it-container.circle {
+      border-radius: 50%;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .it-container.circle h2,
+    .it-container.circle p {
+      padding: 0 15px;
+    }
+
+    .it-container.circle img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .it-container:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .it-container:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .it-container:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+        filter: blur(4px);
+      }
+      60% {
+        transform: scale(1.05) translateY(-5px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+  
+    .it-container::before {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(250, 139, 4, 0.15), rgba(147, 17, 59, 0.1));
+      transition: 0.5s ease;
+    }
+  
+    .it-container:hover::before {
+      top: 0;
+    }
+  
+    .it-container:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(147, 17, 59, 0.2);
+      border-color: var(--color-primary);
+    }
+
+    .read-more-btn {
+      margin-top: 15px;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-family: var(--font-base);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+    }
+
+    .read-more-btn:hover {
+      background: var(--color-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(250, 139, 4, 0.3);
+    }
+  
+    .it-container h2 {
+      color: #93113b;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  
+    .it-container p {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .announcement-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 0, 20, 0.65);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .announcement-modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .announcement-card {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 35px 30px;
+      text-align: left;
+      border: 3px solid var(--color-accent);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+      animation: pulseIn 0.5s ease;
+    }
+
+    .announcement-card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .announcement-card p {
+      color: #333;
+      margin-bottom: 1.4rem;
+      line-height: 1.7;
+    }
+
+    .announcement-card button {
+      border: none;
+      background: var(--color-primary);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .announcement-card button:hover {
+      background: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulseIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  
+    @media(max-width: 600px) {
+      .it-container h2 {
+        font-size: 1.4rem;
+      }
+      .it-container p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="custom-cursor"></div>
+
+  <div class="announcement-modal" id="announcementModal" aria-hidden="true" role="dialog">
+    <div class="announcement-card">
+      <h3>Campus Update</h3>
+      <p>
+        Admissions counseling for Fall 2025 is now open. Meet our IT faculty on campus
+        for mentoring clinics, portfolio reviews, and industry networking on Fridays, 10 AM – 1 PM.
+      </p>
+      <button id="dismissAnnouncement" type="button">Got it</button>
+    </div>
+  </div>
+  <!-- Navbar -->
+  <nav>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrkwwik0U3yGTFZcH_qVvgqWkCkqzXZd_bzw&s" alt="Dept Logo" />
+    <h2>Information Technology</h2>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="course.html">Curriculum</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact us.html">Contact</a></li>
+      <li><a href="login.html" class="login-signup-btn" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Login</a></li>
+      <li><a href="login.html" class="login-signup-btn signup-btn-secondary" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero kinetic-hero">
+    <!-- Animated Gallery Background -->
+    <div class="hero-gallery-background" id="hero-gallery-background">
+      <div class="hero-gallery-track" id="hero-gallery-track">
+        <!-- Images will be dynamically loaded here -->
+      </div>
+    </div>
+    
+    <div class="kinetic-hero__content">
+      <span class="kinetic-hero__eyebrow">Gateway To Innovation</span>
+      <h1>Welcome to Department Portal</h1>
+      <p class="kinetic-hero__subtitle">Empowering innovation, creativity, and the digital future at GC University Hyderabad.</p>
+      <a class="kinetic-hero__cta" href="course.html">Explore Courses</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <!-- <section id="about" class="alt-bg">
+    <h2>About Our Department</h2>
+    <p>The Department of Information Technology at GC University Hyderabad focuses on shaping future IT leaders through cutting-edge education, research, and innovation. Our mission is to blend technical knowledge with creativity to prepare students for tomorrow’s digital world.</p>
+  </section> -->
+
+  <section class="it-section">
+    
+    <div class="it-container vision-section">
+      <h2>Vision</h2>
+      <p class="vision-text" style="text-align: justify">
+        The vision of Information Technology is to create a digitally empowered society where innovation, connectivity, and efficiency drive progress across all sectors. IT envisions a world where technology simplifies lives, enhances productivity, promotes access to information, and bridges the gap between people and opportunities. It aims to foster a future where digital transformation is at the core of education, governance, healthcare, business, and communication—making systems smarter, faster, and more responsive to human needs</p>
+      <p class="vision-full" style="text-align: justify; display: none;">
+        To become a leading center of modern IT education,  
+        empowering students with innovative skills,  
+        ethical values, and strong problem-solving abilities  
+        to shape the digital future To become a leading hub of Information Technology education and research at Government College University Hyderabad, nurturing skilled professionals who drive innovation and digital transformation.
+      </p>
+      <!-- <p class="vision-full" style="display: none;">
+        "To become a leading hub of Information Technology education and research at Government College University Hyderabad, nurturing skilled professionals who drive innovation and digital transformation."
+      </p> -->
+      <button class="read-more-btn" onclick="toggleReadMore(this, 'vision')">Read More</button>
+    </div>
+    <div class="it-container hod-message">
+      <img src="sheeba.jpeg" alt="" width="auto" height="300" style="border-radius: 50%;">
+      <h2>HoD's Message</h2>
+      <p class="message-text">
+        Welcome to the Department of Information Technology.  
+        Here, we turn curiosity into creativity and learning into opportunity.  
+        Stay curious, stay consistent, and keep growing — your future begins here.
+      </p>
+      <p class="message-full" style="display: none;">
+        Welcome to the Department of Information Technology at GC University Hyderabad.  
+        Here, we turn curiosity into creativity and learning into opportunity.  
+        Stay curious, stay consistent, and keep growing — your future begins here.
+        <br><br>
+        Our department is committed to providing world-class education in Information Technology, 
+        fostering innovation, and preparing students for the challenges of the digital age. 
+        We believe in nurturing not just technical skills, but also critical thinking, 
+        problem-solving abilities, and ethical values that will guide you throughout your career.
+        <br><br>
+        As Head of Department, I am proud of our dedicated faculty, state-of-the-art facilities, 
+        and the vibrant community of students who are shaping the future of technology. 
+        Together, we are building a legacy of excellence in IT education.
+      </p>
+      <!-- <button class="read-more-btn" onclick="toggleReadMore(this, 'hod')">Read More</button> -->
+    </div>
+  
+    <div class="it-container mission-section">
+      <h2>Mission</h2>
+      <p class="mission-text" style="text-align: justify">
+        The mission of Information Technology is to design, develop, and implement reliable and secure digital systems that improve the quality of life. It focuses on providing accessible and sustainable tech-based solutions to real-world problems, enabling organizations and individuals to achieve their goals efficiently. IT also commits to continuous innovation, empowering the youth with digital skills, enhancing cybersecurity, and ensuring data-driven decision-making across public and private domains to build a smarter, more connected world
+      </p>
+      <p class="mission-full" style="text-align: justify; display: none;">
+        1. Provide high-quality IT education to equip students with modern technical skills.
+        <br>2. Promote research, innovation, and problem-solving through advanced IT applications.
+        <br>3. Collaborate with industry and community for professional growth and real-world exposure.
+        <br>4. Foster ethical practices, creativity, and lifelong learning among students.
+        <br>5. Maintain an inclusive, supportive, and technologically advanced learning environment.
+      </p>
+      <button class="read-more-btn" onclick="toggleReadMore(this, 'mission')">Read More</button>
+     </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section id="faculty">
+    <h2>Our Faculty</h2>
+    <div class="cards">
+      <div class="card circle">
+        <img src="Sir Allah Rakhyo .jpg" alt="Dr. Allah Rakhyo Junejo" style="border-radius: 50%; width: 120px; height: 120px; object-fit: cover;">
+        <h4>Dr. Allah Rakhyo Junejo</h4>
+        <p>Professor</p>
+      </div>
+      <div class="card circle">
+        <img src="Ma'am Sheeba.jpg" alt="Prof Dr. Sheeba Memon" style="border-radius: 50%; width: 120px; height: 120px; object-fit: cover;">
+        <h4>Prof Dr. Sheeba Memon</h4>
+        <p>Chairperson</p>
+      </div>
+      <div class="card circle">
+        <img src="Sir Hakim.png" alt="Hakim Ali Junejo" style="border-radius: 50%; width: 120px; height: 120px; object-fit: cover;">
+        <h4>Mr. Hakim Ali Junejo</h4>
+        <p>Lecturer</p>
+      </div>
+    </div>
+    <a href="faculty.html" class="see-more">See All Faculty</a>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" class="alt-bg">
+    <h2>Our Courses</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Web">
+        <h4>Web Technologies</h4>
+        <p>Learn to design and develop modern web applications.</p>
+      </div>
+      <div class="card">
+        <img src="https://engineering.fb.com/wp-content/uploads/2016/12/grid-AI.jpg" alt="AI">
+        <h4>Artificial Intelligence</h4>
+        <p>Explore machine learning and intelligent systems.</p>
+      </div>
+      <div class="card">
+        <img src="https://miro.medium.com/v2/resize:fit:1400/1*szBsfY6lp8A0jb1zOvJ0mw.jpeg" alt="Database">
+        <h4>Database Systems</h4>
+        <p>Master data organization and management.</p>
+      </div>
+    </div>
+    <a href="course.html" class="see-more">View All Courses</a>
+  </section>
+
+  <!-- STUDENT DASHBOARD -->
+  <section id="student-dashboard">
+    <h2>Student Dashboard</h2>
+    <div class="dashboard-section">
+      <div class="chart-box">
+        <div class="chart-bar"></div>
+        <div class="chart-bar"></div>
+        <div class="chart-bar"></div>
+        <div class="chart-bar"></div>
+        <div class="chart-bar"></div>
+      </div>
+      <div class="dashboard-text">
+        <h3>Your Digital Dashboard</h3>
+        <p>Here you can view your live attendance, class performance, and academic progress uploaded by your teachers. Stay connected with your academic journey anytime, anywhere.</p>
+        <a href="linechart.html" class="see-more">See Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="alt-bg">
+    <h2>Our Gallery</h2>
+    <div class="gallery-preview">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500" alt="Event 1">
+      <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=500" alt="Event 2">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500" alt="Event 3">
+    </div>
+    <a href="gallery.html" class="see-more">See More</a>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fa-solid fa-phone"></i> +92 304 3616914</p><br>
+        <p><i class="fa-solid fa-envelope"></i> info@gcuh.edu.pk</p>
+      </div>
+  
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Faculty</a></li>
+          <li><a href="#">Students</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-section">
+        <h3>About Department</h3>
+        <p>The Department of Information Technology at GC University Hyderabad <br>
+            empowers students to innovate, code, and create the future of tech.
+        </p>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      <p>© 2025 Department of I.T | All rights are reserved </p>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot -->
+  <div id="chatbot-container" class="chatbot-container">
+    <button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4C10.48 4 6 8.48 6 14C6 18.34 8.78 22.04 12.54 23.28L11 28L16.18 26.16C16.12 26.11 16.06 26.05 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6V4Z" fill="#4285F4"/>
+        <circle cx="12" cy="14" r="1.5" fill="white"/>
+        <circle cx="16" cy="14" r="1.5" fill="white"/>
+        <circle cx="20" cy="14" r="1.5" fill="white"/>
+        <path d="M9 18C9 18 10 19 12 19C13 19 14 18.5 15 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="chatbot-window" class="chatbot-window">
+      <div class="chatbot-header">
+        <h3>AI Assistant</h3>
+        <button onclick="toggleChatbot()" class="chatbot-close">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask me anything..." onkeypress="handleChatbotKeyPress(event)">
+        <button onclick="sendChatbotMessage()" class="chatbot-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    if (toggle && navLinks) {
+      toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    }
+
+    function toggleReadMore(btn, type) {
+      const container = btn.closest('.it-container');
+      const shortText = container.querySelector(`.${type}-text, .message-text`);
+      const fullText = container.querySelector(`.${type}-full, .message-full`);
+      
+      if (fullText.style.display === 'none') {
+        fullText.style.display = 'block';
+        shortText.style.display = 'none';
+        btn.textContent = 'Read Less';
+        container.style.padding = '30px';
+      } else {
+        fullText.style.display = 'none';
+        shortText.style.display = 'block';
+        btn.textContent = 'Read More';
+        container.style.padding = '25px';
+      }
+    }
+
+    function checkLogin() {
+      const isLoggedIn = sessionStorage.getItem('studentLoggedIn');
+      if (isLoggedIn === 'true') {
+        window.location.href = 'linechart.html';
+      } else {
+        window.location.href = 'login.html';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('announcementModal');
+      const dismissBtn = document.getElementById('dismissAnnouncement');
+      const hasDismissed = sessionStorage.getItem('announcementDismissed');
+
+      if (modal && !hasDismissed) {
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function hideModal() {
+        if (!modal) return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        sessionStorage.setItem('announcementDismissed', 'true');
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', hideModal);
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) {
+            hideModal();
+          }
+        });
+      }
+    });
+  </script>
+  <script src="admin-data.js"></script>
+  <script src="hero-gallery.js"></script>
+  <script src="content-loader.js"></script>
+  <script src="cursor.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

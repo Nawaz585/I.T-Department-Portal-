@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Department Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      font-family: var(--font-base);
+    }
+
+    .login-container {
+      background: white;
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 420px;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-container h1 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--color-primary);
+      font-size: 2rem;
+    }
+
+    .login-container p {
+      text-align: center;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: var(--font-base);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(250, 139, 4, 0.1);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--color-accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .login-btn:hover {
+      background: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(147, 17, 59, 0.3);
+    }
+
+    .error-message {
+      background: #fee;
+      color: #c33;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .error-message.show {
+      display: block;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .back-link a {
+      color: var(--color-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link a:hover {
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>🔐 Admin Login</h1>
+    <p>Access the portal administration dashboard</p>
+    
+    <div class="error-message" id="errorMsg"></div>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Email</label>
+        <input type="email" id="username" name="username" required autocomplete="email">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    
+    <div class="back-link">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+
+  <script src="admin-auth.js"></script>
+  <script>
+    // Admin credentials
+    const ADMIN_EMAIL = 'Admin@gcuh.edu.pk';
+    const ADMIN_PASSWORD = 'Admin123';
+
+    // Initialize login records if not exists
+    if (!localStorage.getItem('loginRecords')) {
+      localStorage.setItem('loginRecords', JSON.stringify([]));
+    }
+
+    // Save admin login record
+    function saveAdminLoginRecord(email) {
+      const records = JSON.parse(localStorage.getItem('loginRecords') || '[]');
+      records.push({
+        type: 'admin_login',
+        timestamp: new Date().toISOString(),
+        email: email
+      });
+      localStorage.setItem('loginRecords', JSON.stringify(records));
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+      
+      if (username === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        // Save login record
+        saveAdminLoginRecord(ADMIN_EMAIL);
+        
+        // Set admin session
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        sessionStorage.setItem('adminLoginTime', Date.now().toString());
+        
+        // Redirect to admin dashboard
+        window.location.href = 'admin.html';
+      } else {
+        errorMsg.textContent = 'Invalid email or password';
+        errorMsg.classList.add('show');
+        setTimeout(() => {
+          errorMsg.classList.remove('show');
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Department Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- <link rel="stylesheet" href="assets/css/cursor.css"> -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-base);
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-header h1 {
+      color: white;
+      margin: 0;
+      font-size: 1.8rem;
+      font-family: var(--font-heading);
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: var(--font-base);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--color-primary);
+    }
+
+    .btn-primary:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+    }
+
+    .admin-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 80px);
+    }
+
+    .sidebar {
+      background: white;
+      padding: 2rem 1rem;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 0.5rem;
+    }
+
+    .page-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .page-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .page-link {
+      display: block;
+      padding: 12px 16px;
+      color: #555;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .page-link:hover {
+      background: #f8f8f8;
+      color: var(--color-primary);
+    }
+
+    .page-link.active {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-accent);
+    }
+
+    .main-content {
+      padding: 2rem;
+      overflow-y: auto;
+      background: white;
+      margin: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .editor-section {
+      display: none;
+    }
+
+    .editor-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      font-family: var(--font-heading);
+      border-bottom: 3px solid var(--color-accent);
+      padding-bottom: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: var(--font-base);
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(250, 139, 4, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .item-card {
+      background: #f8f8f8;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .item-card h4 {
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .add-item-btn {
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .preview-image {
+      max-width: 200px;
+      max-height: 150px;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      border: 2px solid #e0e0e0;
+    }
+
+    .image-upload-area {
+      border: 2px dashed #e0e0e0;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .image-upload-area:hover {
+      border-color: var(--color-accent);
+      background: #fffaf5;
+    }
+
+    @media (max-width: 768px) {
+      .admin-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-header">
+    <h1>⚙️ Admin Dashboard</h1>
+    <div class="admin-actions">
+      <a href="index.html" class="btn btn-primary" target="_blank">
+        <i class="fa-solid fa-external-link"></i> View Site
+      </a>
+      <button class="btn btn-danger" onclick="logout()">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="admin-container">
+    <div class="sidebar">
+      <h2>📄 Pages</h2>
+      <ul class="page-list">
+        <li class="page-item">
+          <a class="page-link active" data-page="home">
+            <i class="fa-solid fa-home"></i> Home Page
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="faculty">
+            <i class="fa-solid fa-users"></i> Faculty
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="courses">
+            <i class="fa-solid fa-book"></i> Curriculum
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="gallery">
+            <i class="fa-solid fa-images"></i> Gallery
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="contact">
+            <i class="fa-solid fa-address-card"></i> Contact
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="dashboard">
+            <i class="fa-solid fa-chart-line"></i> Student Dashboard
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="footer">
+            <i class="fa-solid fa-info-circle"></i> Footer
+          </a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" data-page="records">
+            <i class="fa-solid fa-download"></i> Login Records
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <div id="alert-container"></div>
+
+      <!-- Home Page Editor -->
+      <div class="editor-section active" id="home-editor">
+        <h2 class="section-title">🏠 Home Page Content</h2>
+        
+        <div class="form-group">
+          <label>Hero Eyebrow Text</label>
+          <input type="text" id="home-hero-eyebrow" placeholder="Gateway To Innovation">
+        </div>
+
+        <div class="form-group">
+          <label>Hero Title</label>
+          <input type="text" id="home-hero-title" placeholder="Welcome to Department Portal">
+        </div>
+
+        <div class="form-group">
+          <label>Hero Subtitle</label>
+          <textarea id="home-hero-subtitle" placeholder="Empowering innovation, creativity, and the digital future at GC University Hyderabad."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Hero Background Image URL (Legacy - optional)</label>
+          <input type="text" id="home-hero-bg" placeholder="assets/bg.jpg">
+        </div>
+
+        <h3 style="margin-top: 2rem; color: var(--color-primary);">Hero Gallery Images</h3>
+        <p style="margin-bottom: 1rem; color: var(--color-muted); font-size: 0.9rem;">Add images that will continuously scroll in the hero background</p>
+        <div id="home-hero-gallery-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addHeroGalleryImage()">
+          <i class="fa-solid fa-plus"></i> Add Hero Gallery Image
+        </button>
+
+        <div class="form-group" style="margin-top: 2rem;">
+          <label>About Section Title</label>
+          <input type="text" id="home-about-title" placeholder="About Our Department">
+        </div>
+
+        <div class="form-group">
+          <label>About Section Content</label>
+          <textarea id="home-about-content" placeholder="The Department of Information Technology at GC University Hyderabad focuses on shaping future IT leaders..."></textarea>
+        </div>
+
+        <h3 style="margin-top: 2rem; color: var(--color-primary);">Featured Courses</h3>
+        <div id="home-courses-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addCourse()">
+          <i class="fa-solid fa-plus"></i> Add Course
+        </button>
+
+        <h3 style="margin-top: 2rem; color: var(--color-primary);">Featured Faculty</h3>
+        <div id="home-faculty-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addFacultyPreview()">
+          <i class="fa-solid fa-plus"></i> Add Faculty Preview
+        </button>
+
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveHomePage()">
+            <i class="fa-solid fa-save"></i> Save Home Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Faculty Page Editor -->
+      <div class="editor-section" id="faculty-editor">
+        <h2 class="section-title">👥 Faculty Management</h2>
+        <div id="faculty-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addFaculty()">
+          <i class="fa-solid fa-plus"></i> Add Faculty Member
+        </button>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveFaculty()">
+            <i class="fa-solid fa-save"></i> Save Faculty Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Courses Page Editor -->
+      <div class="editor-section" id="courses-editor">
+        <h2 class="section-title">📚 Courses Management</h2>
+        <div class="form-group">
+          <label>PDF Document URL</label>
+          <input type="text" id="courses-pdf-url" placeholder="assets/course code.pdf">
+        </div>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveCourses()">
+            <i class="fa-solid fa-save"></i> Save Courses Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Page Editor -->
+      <div class="editor-section" id="gallery-editor">
+        <h2 class="section-title">🖼️ Gallery Management</h2>
+        <div class="form-group">
+          <label>Gallery Title</label>
+          <input type="text" id="gallery-title" placeholder="Highlights & Celebrations">
+        </div>
+        <div class="form-group">
+          <label>Gallery Description</label>
+          <textarea id="gallery-description"></textarea>
+        </div>
+        <h3 style="margin-top: 1rem; color: var(--color-primary);">Gallery Images</h3>
+        <div id="gallery-images-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addGalleryImage()">
+          <i class="fa-solid fa-plus"></i> Add Image
+        </button>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveGallery()">
+            <i class="fa-solid fa-save"></i> Save Gallery Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Contact Page Editor -->
+      <div class="editor-section" id="contact-editor">
+        <h2 class="section-title">📞 Contact Information</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="contact-phone" placeholder="+92 304 3616914">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="contact-email" placeholder="info@gcuh.edu.pk">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="contact-address" placeholder="GC University Hyderabad, Sindh, Pakistan">
+        </div>
+        <div class="form-group">
+          <label>Working Hours</label>
+          <input type="text" id="contact-hours" placeholder="Mon – Fri: 9:00 AM to 4:00 PM">
+        </div>
+        <div class="form-group">
+          <label>Google Maps Embed URL</label>
+          <textarea id="contact-map-url" placeholder="Google Maps iframe embed code"></textarea>
+        </div>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveContact()">
+            <i class="fa-solid fa-save"></i> Save Contact Page
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Dashboard Editor -->
+      <div class="editor-section" id="dashboard-editor">
+        <h2 class="section-title">📊 Student Dashboard Data</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Total Classes</label>
+            <input type="number" id="dashboard-total-classes" placeholder="180">
+          </div>
+          <div class="form-group">
+            <label>Attended Classes</label>
+            <input type="number" id="dashboard-attended" placeholder="160">
+          </div>
+        </div>
+        <h3 style="margin-top: 1rem; color: var(--color-primary);">Subject Attendance</h3>
+        <div id="dashboard-subjects-list"></div>
+        <button class="btn btn-success add-item-btn" onclick="addSubject()">
+          <i class="fa-solid fa-plus"></i> Add Subject
+        </button>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveDashboard()">
+            <i class="fa-solid fa-save"></i> Save Dashboard Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Editor -->
+      <div class="editor-section" id="footer-editor">
+        <h2 class="section-title">🔗 Footer Content</h2>
+        <div class="form-group">
+          <label>About Department Text</label>
+          <textarea id="footer-about" placeholder="The Department of Information Technology at GC University Hyderabad empowers students to innovate, code, and create the future of tech."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Copyright Text</label>
+          <input type="text" id="footer-copyright" placeholder="© 2025 Department of I.T | All rights are reserved">
+        </div>
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="saveFooter()">
+            <i class="fa-solid fa-save"></i> Save Footer
+          </button>
+        </div>
+      </div>
+
+      <!-- Login Records -->
+      <div class="editor-section" id="records-editor">
+        <h2 class="section-title">📊 Login & Signup Records</h2>
+        <p style="margin-bottom: 1.5rem; color: var(--color-muted);">
+          View and download all student login, signup, and admin login records.
+        </p>
+        
+        <div style="margin-bottom: 2rem;">
+          <button class="btn btn-success" onclick="downloadRecords()">
+            <i class="fa-solid fa-download"></i> Download All Records (CSV)
+          </button>
+          <button class="btn btn-primary" onclick="refreshRecords()" style="margin-left: 10px;">
+            <i class="fa-solid fa-refresh"></i> Refresh
+          </button>
+        </div>
+
+        <div id="records-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <!-- Stats will be loaded here -->
+        </div>
+
+        <div id="records-list" style="max-height: 500px; overflow-y: auto;">
+          <!-- Records will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin-data.js"></script>
+  <script src="admin-editor.js"></script>
+  <script>
+    // Check authentication
+    if (!sessionStorage.getItem('adminLoggedIn') || sessionStorage.getItem('adminLoggedIn') !== 'true') {
+      window.location.href = 'admin-login.html';
+    }
+
+    // Check session timeout (24 hours)
+    const loginTime = parseInt(sessionStorage.getItem('adminLoginTime') || '0');
+    const now = Date.now();
+    const sessionTimeout = 24 * 60 * 60 * 1000; // 24 hours
+    if (now - loginTime > sessionTimeout) {
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('adminLoginTime');
+      window.location.href = 'admin-login.html';
+    }
+
+    // Page navigation
+    document.querySelectorAll('.page-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.dataset.page;
+        
+        // Update active states
+        document.querySelectorAll('.page-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Show corresponding editor
+        document.querySelectorAll('.editor-section').forEach(section => {
+          section.classList.remove('active');
+        });
+        const targetEditor = document.getElementById(page + '-editor');
+        if (targetEditor) {
+          targetEditor.classList.add('active');
+          if (page === 'records') {
+            loadRecords();
+          }
+        }
+      });
+    });
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        sessionStorage.removeItem('adminLoggedIn');
+        sessionStorage.removeItem('adminLoginTime');
+        window.location.href = 'admin-login.html';
+      }
+    }
+
+    // Initialize editors on load
+    window.addEventListener('DOMContentLoaded', function() {
+      initializeEditors();
+      loadRecords();
+    });
+
+    // Load and display login records
+    function loadRecords() {
+      const records = JSON.parse(localStorage.getItem('loginRecords') || '[]');
+      const recordsList = document.getElementById('records-list');
+      const statsDiv = document.getElementById('records-stats');
+      
+      if (!recordsList) return;
+
+      // Calculate stats
+      const signups = records.filter(r => r.type === 'signup').length;
+      const logins = records.filter(r => r.type === 'login').length;
+      const adminLogins = records.filter(r => r.type === 'admin_login').length;
+      const total = records.length;
+
+      // Display stats
+      if (statsDiv) {
+        statsDiv.innerHTML = `
+          <div class="item-card" style="text-align: center;">
+            <h4 style="color: var(--color-primary);">Total Records</h4>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--color-accent);">${total}</p>
+          </div>
+          <div class="item-card" style="text-align: center;">
+            <h4 style="color: var(--color-primary);">Signups</h4>
+            <p style="font-size: 2rem; font-weight: bold; color: #28a745;">${signups}</p>
+          </div>
+          <div class="item-card" style="text-align: center;">
+            <h4 style="color: var(--color-primary);">Student Logins</h4>
+            <p style="font-size: 2rem; font-weight: bold; color: #007bff;">${logins}</p>
+          </div>
+          <div class="item-card" style="text-align: center;">
+            <h4 style="color: var(--color-primary);">Admin Logins</h4>
+            <p style="font-size: 2rem; font-weight: bold; color: #dc3545;">${adminLogins}</p>
+          </div>
+        `;
+      }
+
+      // Display records
+      if (records.length === 0) {
+        recordsList.innerHTML = '<p style="text-align: center; color: var(--color-muted); padding: 2rem;">No records found.</p>';
+        return;
+      }
+
+      recordsList.innerHTML = records.reverse().map((record, index) => {
+        const date = new Date(record.timestamp);
+        const typeColor = record.type === 'signup' ? '#28a745' : record.type === 'admin_login' ? '#dc3545' : '#007bff';
+        const typeLabel = record.type === 'signup' ? 'Signup' : record.type === 'admin_login' ? 'Admin Login' : 'Student Login';
+        
+        return `
+          <div class="item-card" style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <h4 style="color: var(--color-primary); margin-bottom: 0.5rem;">
+                  ${record.name || record.email || 'N/A'}
+                </h4>
+                <p style="margin: 0.25rem 0; color: var(--color-muted);">
+                  <strong>Type:</strong> <span style="color: ${typeColor}; font-weight: bold;">${typeLabel}</span>
+                </p>
+                <p style="margin: 0.25rem 0; color: var(--color-muted);">
+                  <strong>Email:</strong> ${record.email || 'N/A'}
+                </p>
+                <p style="margin: 0.25rem 0; color: var(--color-muted);">
+                  <strong>Date:</strong> ${date.toLocaleString()}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function refreshRecords() {
+      loadRecords();
+      showAlert('Records refreshed!', 'success');
+    }
+
+    function downloadRecords() {
+      const records = JSON.parse(localStorage.getItem('loginRecords') || '[]');
+      
+      if (records.length === 0) {
+        showAlert('No records to download.', 'danger');
+        return;
+      }
+
+      // Convert to CSV
+      const headers = ['Type', 'Name', 'Email', 'Timestamp'];
+      const csvRows = [headers.join(',')];
+      
+      records.forEach(record => {
+        const date = new Date(record.timestamp);
+        const row = [
+          record.type || '',
+          (record.name || '').replace(/,/g, ';'),
+          record.email || '',
+          date.toLocaleString()
+        ];
+        csvRows.push(row.join(','));
+      });
+
+      const csvContent = csvRows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      
+      link.setAttribute('href', url);
+      link.setAttribute('download', `login_records_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showAlert('Records downloaded successfully!', 'success');
+    }
+  </script>
+</body>
+</html>
+

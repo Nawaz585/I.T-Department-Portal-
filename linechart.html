@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Dept. of IT</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: radial-gradient(circle at top, rgba(147, 17, 59, 0.12), transparent 55%), radial-gradient(circle at bottom right, rgba(250, 139, 4, 0.18), transparent 50%), #fdfdfd;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dashboard-shell {
+    padding: clamp(4rem, 8vw, 5.5rem) 6% clamp(5rem, 10vw, 7rem);
+    display: flex;
+    justify-content: center;
+  }
+
+  .dashboard {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border-top: 4px solid #fa8b04;
+  }
+
+  .header {
+    background-color: #fff1e0;
+    color: #93113b;
+    text-align: center;
+    padding: 25px;
+  }
+
+  .header h2 {
+    margin-bottom: 8px;
+  }
+
+  .summary {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 25px;
+    background-color: #93113b;
+    border-bottom: 2px solid #fa8b04;
+  }
+
+  .summary-box {
+    background: #fff;
+    border: 2px solid #fa8b04;
+    border-radius: 10px;
+    width: 250px;
+    text-align: center;
+    padding: 15px;
+    margin: 10px;
+    color: #93113b;
+    box-shadow: 0 0 10px rgba(250, 139, 4, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .summary-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 50px rgb(255, 140, 0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .summary-box h3 {
+    margin-bottom: 10px;
+  }
+
+  .chart-container {
+    width: 90%;
+    margin: 30px auto;
+  }
+
+  .subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .subject-box {
+    border: 2px solid #fa8b04;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    background-color: #fff7f7;
+    color: #93113b;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .subject-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #fa8b04;
+  }
+
+  .subject-detail {
+    display: none;
+    background: #fff1e0;
+    border: 2px solid #fa8b04;
+    border-radius: 10px;
+    padding: 20px;
+    width: 90%;
+    margin: 20px auto;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .header h2 { font-size: 20px; }
+    .subjects { grid-template-columns: 1fr 1fr; }
+    .summary { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <div class="custom-cursor"></div>
+
+  <!-- Sidebar Navigation - Dashboard Only -->
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrkwwik0U3yGTFZcH_qVvgqWkCkqzXZd_bzw&s" alt="Dept Logo" />
+      <h2>Attendance Tracking portal</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="course.html">Curriculum</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact us.html">Contact</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+
+  <section class="page-hero kinetic-hero">
+    <div class="hero-gallery-background" id="hero-gallery-background">
+      <div class="hero-gallery-track" id="hero-gallery-track">
+        <!-- Images will be dynamically loaded here -->
+      </div>
+    </div>
+    <div class="kinetic-hero__content">
+      <span class="kinetic-hero__eyebrow">Performance Analytics</span>
+      <h1>Student Dashboard</h1>
+      <p class="kinetic-hero__subtitle">Track attendance trends and course-wise insights in real time.</p>
+      <a class="kinetic-hero__cta" href="index.html">Return to Portal</a>
+    </div>
+  </section>
+
+  <!-- <section class="dashboard-shell"> -->
+    <div class="dashboard">
+      <div class="header">
+        <h2 id="welcome-message">🎓 Student Dashboard</h2>
+        <p>Department of Information Technology, GC University Hyderabad</p>
+      </div>
+
+      <div class="summary">
+        <div class="summary-box" style="animation-delay: 0.2s;">
+          <h3>Total Classes</h3>
+          <p style="font-size: 24px; font-weight: bold;">180</p>
+        </div>
+        <div class="summary-box" style="animation-delay: 0.4s;">
+          <h3>Attended</h3>
+          <p style="font-size: 24px; font-weight: bold;">160</p>
+        </div>
+        <div class="summary-box" style="animation-delay: 0.6s;">
+          <h3>Percentage</h3>
+          <p style="font-size: 24px; font-weight: bold;">88.9%</p>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="attendanceChart">Attendance Chart</canvas>
+      </div>
+
+      <div class="subjects">
+        <div class="subject-box" onclick="showDetails('Web Technologies', 94)">Web Technologies</div>
+        <div class="subject-box" onclick="showDetails('Database Systems', 82)">Database Systems</div>
+        <div class="subject-box" onclick="showDetails('Computer Networks', 88)">Computer Networks</div>
+        <div class="subject-box" onclick="showDetails('Operating System', 73)">Operating System</div>
+        <div class="subject-box" onclick="showDetails('Statistics', 95)">Statistics</div>
+        <div class="subject-box" onclick="showDetails('Discrete Structure', 75)">Discrete Structure</div>
+      </div>
+
+      <div id="subjectDetail" class="subject-detail" style="font-weight: bold;"></div>
+    </div>
+  <!-- </section> -->
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fa-solid fa-phone"></i> +92 304 3616914</p><br>
+        <p><i class="fa-solid fa-envelope"></i> info@gcuh.edu.pk</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Faculty</a></li>
+          <li><a href="#">Students</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>About Department</h3>
+        <p>The Department of Information Technology at GC University Hyderabad <br>
+            empowers students to innovate, code, and create the future of tech.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Department of I.T | All rights are reserved </p>
+    </div>
+  </footer>
+  </div>
+
+  <!-- AI Chatbot -->
+  <div id="chatbot-container" class="chatbot-container">
+    <button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4C10.48 4 6 8.48 6 14C6 18.34 8.78 22.04 12.54 23.28L11 28L16.18 26.16C16.12 26.11 16.06 26.05 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6V4Z" fill="#4285F4"/>
+        <circle cx="12" cy="14" r="1.5" fill="white"/>
+        <circle cx="16" cy="14" r="1.5" fill="white"/>
+        <circle cx="20" cy="14" r="1.5" fill="white"/>
+        <path d="M9 18C9 18 10 19 12 19C13 19 14 18.5 15 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="chatbot-window" class="chatbot-window">
+      <div class="chatbot-header">
+        <h3>AI Assistant</h3>
+        <button onclick="toggleChatbot()" class="chatbot-close">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask me anything..." onkeypress="handleChatbotKeyPress(event)">
+        <button onclick="sendChatbotMessage()" class="chatbot-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Sidebar toggle
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+  }
+
+  function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+  }
+
+  function logoutStudentSession() {
+    sessionStorage.removeItem('studentLoggedIn');
+    sessionStorage.removeItem('studentName');
+    sessionStorage.removeItem('studentEmail');
+  }
+
+  // Check if student is logged in and display welcome message
+  window.addEventListener('DOMContentLoaded', function() {
+    const studentName = sessionStorage.getItem('studentName');
+    const isLoggedIn = sessionStorage.getItem('studentLoggedIn');
+    
+    if (isLoggedIn === 'true' && studentName) {
+      const welcomeMsg = document.getElementById('welcome-message');
+      if (welcomeMsg) {
+        welcomeMsg.innerHTML = `🎓 Welcome, ${studentName}!`;
+      }
+
+      // Logout on sidebar navigation links
+      document.querySelectorAll('.sidebar-nav a').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#') && href !== 'linechart.html' && href !== 'login.html') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            logoutStudentSession();
+            window.location.href = href;
+          });
+        }
+        if (href === 'login.html') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            logoutStudentSession();
+            window.location.href = 'login.html';
+          });
+        }
+      });
+
+      window.addEventListener('beforeunload', logoutStudentSession);
+    } else {
+      // Redirect to login if not logged in
+      window.location.href = 'login.html';
+    }
+  });
+</script>
+<script>
+  const ctx = document.getElementById('attendanceChart').getContext('2d');
+  const attendanceChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Web Technologies', 'Database Systems', 'Computer Networks', 'Operating System', 'Statistics', 'Discrete Structure'],
+      datasets: [{
+        label: 'Attendance (%)',
+        data: [94, 82, 88, 73, 95, 75],
+        borderColor: '#93113b',
+        backgroundColor: '#fa8b04',
+        fill: false,
+        tension: 0.3,
+        pointBackgroundColor: '#fa8b04',
+        pointBorderColor: '#93113b',
+        pointRadius: 6,
+        pointHoverRadius: 8,
+        pointHoverBackgroundColor: '#93113b',
+        pointHoverBorderColor: '#fa8b04'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#93113b', font: { size: 14 } }
+        },
+        tooltip: {
+          backgroundColor: '#93113b',
+          titleColor: '#fff',
+          bodyColor: '#fff'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: { color: '#93113b' },
+          grid: { color: '#fa8b04' }
+        },
+        x: {
+          ticks: { color: '#93113b' },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  
+  function showDetails(subject, percent) {
+    const box = document.getElementById("subjectDetail");
+    box.style.display = "block";
+    box.innerHTML = `
+      <h3 style="color:#93113b;">📘 ${subject}</h3>
+      <p><b>Attendance:</b> ${percent}%</p>
+      <p><b>Status:</b> ${
+        percent >= 85 ? 'Excellent' :
+        percent >= 78 ? 'Good' :
+        'Needs Improvement'
+      }</p>
+      <p><b>Remarks:</b> ${
+        percent >= 85
+        ? 'Outstanding consistency in attendance!'
+        : percent >= 78
+        ? 'Keep attending regularly to maintain your performance.'
+        : 'Your attendance is below average. Try to improve attendance.'
+      }</p>
+    `;
+  }
+</script>
+<script src="admin-data.js"></script>
+<script src="hero-gallery.js"></script>
+<script src="content-loader.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

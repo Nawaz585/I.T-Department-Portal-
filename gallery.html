@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Department of IT</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="custom-cursor"></div>
+
+  <nav>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrkwwik0U3yGTFZcH_qVvgqWkCkqzXZd_bzw&s" alt="Dept Logo" />
+    <h2>Information Technology</h2>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="faculty.html">Faculty</a></li>
+      <li><a href="course.html">Curriculum</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact us.html">Contact</a></li>
+      <li><a href="login.html" class="login-signup-btn" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Login</a></li>
+      <li><a href="login.html" class="login-signup-btn signup-btn-secondary" style="padding: 10px 18px; border-radius: 999px; text-decoration: none; display: inline-block;">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero kinetic-hero">
+    <div class="hero-gallery-background" id="hero-gallery-background">
+      <div class="hero-gallery-track" id="hero-gallery-track">
+        <!-- Images will be dynamically loaded here -->
+      </div>
+    </div>
+    <div class="kinetic-hero__content">
+      <span class="kinetic-hero__eyebrow">Campus Chronicles</span>
+      <h1>Moments From Our Journey</h1>
+      <p class="kinetic-hero__subtitle">Experience the vibrant culture of GC University Hyderabad through celebrations, exhibitions, and tech showcases.</p>
+      <a class="kinetic-hero__cta" href="#event-gallery">View Gallery</a>
+    </div>
+  </section>
+
+  <section id="event-gallery">
+    <h2>Highlights & Celebrations</h2>
+    <p>Every photograph is a story of collaboration, creative energy, and the unwavering spirit of our IT community.</p>
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- <img src="1.png" alt="">
+      <img src="2.jpeg" alt="">
+      <img src="3.jpeg" alt="">
+      <img src="4.jpeg" alt="">
+      <img src="5.jpeg" alt="">
+      <img src="6.jpeg" alt="">
+      <img src="8.jpeg" alt="">
+      <img src="9.jpeg" alt="">
+      <img src="10.jpeg" alt=""> -->
+      <img src="culture day 2024.jpg" alt="Culture Day 2024">
+      <img src="Multi cultural day 2022.jpeg" alt="Multicultural Day 2022">
+      <img src="Culture day 2022.jpeg" alt="Culture Day 2022">
+      <img src="poster exhibition.jpeg" alt="Poster Exhibition">
+      <img src="24 batch.jpg" alt="2024 Batch">
+      <img src="I T 2022.jpeg" alt="IT Batch 2022">
+      <img src="Teachers day.jpg" alt="Teachers Day Celebration" class="hidden-gallery-item">
+      <img src="dept gate.png" alt="Department Entrance" class="hidden-gallery-item">
+      <img src="culture day 24.jpg" alt="Culture Day 24" class="hidden-gallery-item">
+    </div>
+    <button class="see-more-gallery-btn" id="seeMoreBtn" onclick="toggleGallery()">See More</button>
+  </section>
+
+  <section class="alt-bg">
+    <h2>Events & Initiatives</h2>
+    <p>Innovation, inclusivity, and impact drive every event we organize. Explore the signature programs that define our department.</p>
+    <div class="cards">
+      <div class="card circle">
+        <h4>Innovation Expo</h4>
+        <p>Annual showcase of capstone projects, design sprints, and prototypes judged by industry experts and alumni.</p>
+      </div>
+      <div class="card circle">
+        <h4>Culture Fest</h4>
+        <p>Celebrating diversity with performances, creative exhibits, and collaborative workshops led by student societies.</p>
+      </div>
+      <div class="card circle">
+        <h4>Tech Talks</h4>
+        <p>Monthly speaker series with technologists, entrepreneurs, and researchers sharing real-world insights.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fa-solid fa-phone"></i> +92 304 3616914</p><br>
+        <p><i class="fa-solid fa-envelope"></i> info@gcuh.edu.pk</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Faculty</a></li>
+          <li><a href="#">Students</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>About Department</h3>
+        <p>The Department of Information Technology at GC University Hyderabad <br>
+            empowers students to innovate, code, and create the future of tech.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Department of I.T | All rights are reserved </p>
+    </div>
+  </footer>
+
+  <!-- AI Chatbot -->
+  <div id="chatbot-container" class="chatbot-container">
+    <button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4C10.48 4 6 8.48 6 14C6 18.34 8.78 22.04 12.54 23.28L11 28L16.18 26.16C16.12 26.11 16.06 26.05 16 26C21.52 26 26 21.52 26 16C26 10.48 21.52 6 16 6V4Z" fill="#4285F4"/>
+        <circle cx="12" cy="14" r="1.5" fill="white"/>
+        <circle cx="16" cy="14" r="1.5" fill="white"/>
+        <circle cx="20" cy="14" r="1.5" fill="white"/>
+        <path d="M9 18C9 18 10 19 12 19C13 19 14 18.5 15 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="chatbot-window" class="chatbot-window">
+      <div class="chatbot-header">
+        <h3>AI Assistant</h3>
+        <button onclick="toggleChatbot()" class="chatbot-close">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ask me anything..." onkeypress="handleChatbotKeyPress(event)">
+        <button onclick="sendChatbotMessage()" class="chatbot-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (toggle && navLinks) {
+    toggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  }
+
+  function toggleGallery() {
+    const grid = document.getElementById('gallery-grid');
+    const btn = document.getElementById('seeMoreBtn');
+    
+    if (grid.classList.contains('show-all')) {
+      grid.classList.remove('show-all');
+      btn.textContent = 'See More';
+    } else {
+      grid.classList.add('show-all');
+      btn.textContent = 'See Less';
+    }
+  }
+</script>
+<script src="admin-data.js"></script>
+<script src="hero-gallery.js"></script>
+<script src="content-loader.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>
+
